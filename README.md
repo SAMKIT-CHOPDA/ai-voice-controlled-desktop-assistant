@@ -2,13 +2,13 @@
 
 > **A tool-using AI voice assistant for Windows that combines speech recognition, hierarchical JEV routing, adaptive LLM selection, and Python-based desktop automation.**
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white)
-![LLM](https://img.shields.io/badge/LLM-OpenAI-412991?logo=openai&logoColor=white)
-![Speech](https://img.shields.io/badge/Speech-Faster--Whisper-orange)
-![Architecture](https://img.shields.io/badge/Architecture-JEV%20%2B%20Adaptive%20Routing-purple)
-![Status](https://img.shields.io/badge/Status-Frozen-success)
-![License](https://img.shields.io/badge/License-Educational-lightgrey)
+
+
+
+
+
+
+
 
 ---
 
@@ -65,7 +65,7 @@ The final frozen architecture is:
        │      FAST     STANDARD    DEEP
        │        │         │         │
        │        ↓         ↓         ↓
-       │      Luna      Terra       Sol
+       │    Fast Tier  Std Tier  Deep Tier
        │
        └──────────────┬──────────────┘
                       ↓
@@ -95,13 +95,13 @@ Direct commands can therefore bypass unnecessary LLM generation.
 
 Only `GENERAL_LLM` requests reach Level 2.
 
-The router selects the minimum model level expected to satisfy the request:
+The router selects the minimum model tier expected to satisfy the request (exact OpenAI Responses API model IDs are configurable per tier in `model_router.py`):
 
-| Level | Model | Reasoning | Intended Use |
+| Level | Tier Profile | Reasoning | Intended Use |
 |---|---|---|---|
-| **FAST** | GPT-5.6 Luna | `none` | Simple factual and conversational requests |
-| **STANDARD** | GPT-5.6 Terra | `low` | Normal explanations, instructions and writing |
-| **DEEP** | GPT-5.6 Sol | `medium` | Analysis, debugging, research and complex reasoning |
+| **FAST** | Lightweight LLM Tier | `none` | Simple factual and conversational requests |
+| **STANDARD** | Balanced LLM Tier | `low` | Normal explanations, instructions and writing |
+| **DEEP** | Reasoning LLM Tier | `medium` | Analysis, debugging, research and complex reasoning |
 
 This avoids using the deepest reasoning model for every request and provides an adaptive latency/capability trade-off.
 
@@ -251,7 +251,7 @@ JEV Level 2
  ↓
 FAST
  ↓
-GPT-5.6 Luna
+Lightweight LLM Tier (reasoning: none)
  ↓
 Concise Response
  ↓
@@ -260,7 +260,7 @@ TTS
 
 For a deterministic request such as:
 
-> **"Play the first video in Jojo ASMR."**
+> **"Play the first video on Transformer architecture explained."**
 
 The request can be handled directly:
 
@@ -301,7 +301,7 @@ JEV Level 2
  ↓
 DEEP
  ↓
-GPT-5.6 Sol + medium reasoning
+Reasoning LLM Tier (reasoning: medium)
  ↓
 Concise Response
  ↓
@@ -316,9 +316,7 @@ TTS
 |---|---|
 | **Python** | Core application |
 | **OpenAI Responses API** | LLM reasoning and tool calling |
-| **GPT-5.6 Luna** | Fast model level |
-| **GPT-5.6 Terra** | Standard model level |
-| **GPT-5.6 Sol** | Deep reasoning model level |
+| **Adaptive Model Router** | Configurable FAST / STANDARD / DEEP LLM tier selection |
 | **Faster-Whisper** | Speech recognition |
 | **Silero VAD** | Voice activity detection |
 | **SoundDevice** | Microphone and audio I/O |
@@ -336,7 +334,7 @@ TTS
 ## 📂 Project Structure
 
 ```text
-Ai-assistant-voice-controlled/
+ai-voice-controlled-desktop-assistant/
 │
 ├── main.py                     # Main voice-assistant loop
 ├── assistant.py                # LLM + JEV integration + tool loop
@@ -377,7 +375,7 @@ The assistant accepts natural language rather than requiring rigid command synta
 
 ```text
 "Open Chrome."
-"Open YouTube and search for Jojo's ASMR."
+"Open YouTube and search for Transformer architecture explained."
 "Open my Downloads folder."
 "Take a screenshot."
 "Minimize the current window."
@@ -541,11 +539,11 @@ The implemented model router was benchmarked using representative FAST, STANDARD
 
 Observed benchmark results during development:
 
-| Level | Model | Avg. First Token | Avg. Total Time |
+| Level | Tier Profile | Avg. First Token | Avg. Total Time |
 |---|---|---:|---:|
-| FAST | GPT-5.6 Luna | ~1.73 s | ~4.64 s |
-| STANDARD | GPT-5.6 Terra | ~1.39 s | ~9.17 s |
-| DEEP | GPT-5.6 Sol | ~1.58 s | ~6.04 s |
+| FAST | Lightweight Tier (`reasoning: none`) | ~1.73 s | ~4.64 s |
+| STANDARD | Balanced Tier (`reasoning: low`) | ~1.39 s | ~9.17 s |
+| DEEP | Reasoning Tier (`reasoning: medium`) | ~1.58 s | ~6.04 s |
 
 These measurements are **development-time observations**, not fixed guarantees. API latency can vary with network conditions, workload, model availability and response length.
 
@@ -598,7 +596,7 @@ The frozen core includes:
 - JEV Level 1 deterministic/general routing
 - JEV Level 2 adaptive model routing
 - FAST / STANDARD / DEEP model selection
-- GPT-5.6 Luna / Terra / Sol model mapping
+- Configurable OpenAI Responses API tier mapping (`model_router.py`)
 - Model-specific reasoning effort
 - OpenAI Responses API integration
 - Python tool execution
@@ -649,10 +647,10 @@ This allows the assistant to avoid unnecessary LLM reasoning for deterministic o
 
 ---
 
-<p align="center">
+&lt;p align=&quot;center&quot;&gt;
 
 ### 🎙️ Built as a practical hierarchical AI agent for the Windows desktop
 
 **Project Status: 🔒 FROZEN / COMPLETED**
 
-</p>
+&lt;/p&gt;
